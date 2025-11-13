@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Fullscreen hero с большим названием -->
+<section class="big-hero">
+    <div class="big-hero__inner">
+        <h1 class="big-hero__title">INSOMNIA</h1>
+        <p class="big-hero__sub">Nightclub • Parties • Beats</p>
+    </div>
+</section>
+
+<!-- Афиша / карточки событий под героем -->
+<div class="home-container">
+    <h2 style="margin-bottom:14px">Афиша</h2>
+    <div class="event-grid">
+        {% for key, event in events.items() %}
+        <div class="event-card">
+            <div>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.desc }}</p>
+            </div>
+            <div class="actions">
+                <button class="primary"
+                    onclick="location.href='{{ url_for('event', event_id=key) }}'">Подробнее</button>
+                <button onclick="location.href='{{ url_for('booking') }}'">Забронировать</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

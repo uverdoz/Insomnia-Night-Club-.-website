@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Бронирование столика</h1>
+    <form method="post">
+        <label>Имя:<br><input type="text" name="name" required></label><br><br>
+        <label>Телефон:<br><input type="text" name="phone" required></label><br><br>
+        <label>Дата:<br><input type="date" name="date" required></label><br><br>
+        <label>Время:<br><input type="time" name="time"></label><br><br>
+        <label>Кол-во гостей:<br><input type="number" name="guests" min="1" value="2"></label><br><br>
+        <button type="submit">Забронировать</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="home-container">
+    <h2>Фоторепорты</h2>
+    {% if images %}
+    <div class="gallery-grid">
+        {% for src in images %}
+        <div class="gallery-item"><img src="{{ src }}" alt="photo" /></div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Фотографий пока нет — загрузите в static/images/</p>
+    {% endif %}
+</div>
+{% endblock %}
